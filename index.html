@@ -3,61 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Adli Nahdan</title>
+  <title>Nahdan | Owner AuraSMP</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 24px;
+      padding: 0;
+    }
+
+    body {
       font-family: Arial, sans-serif;
       background-color: #121814;
-      color: #ffffff;
+      color: #f0f4f8;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background-color: #1c2620;
+      border: 2px solid #4caf50;
+      border-radius: 12px;
+      padding: 28px 24px;
       text-align: center;
     }
-    .box {
-      max-width: 480px;
-      margin: 40px auto;
-      padding: 24px;
-      background-color: #1e2922;
-      border: 2px solid #4caf50;
-      border-radius: 10px;
+
+    .badge {
+      display: inline-block;
+      background-color: #2b4530;
+      color: #7dff7d;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
     }
-    .ip {
-      margin: 16px 0;
-      padding: 12px;
-      background-color: #0e1410;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 18px;
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .role {
+      font-size: 15px;
+      color: #b7c9bc;
+      margin-bottom: 18px;
+    }
+
+    .role strong {
       color: #7dff7d;
     }
-    button {
-      padding: 10px 18px;
-      font-size: 15px;
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #dce6df;
+      margin-bottom: 18px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .feature-tag {
+      background-color: #131c16;
+      border: 1px solid #3d6b43;
+      color: #d8f5dc;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .server-box {
+      background-color: #111914;
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .server-label {
+      font-size: 12px;
+      color: #9eb3a3;
+      margin-bottom: 6px;
+    }
+
+    .server-ip {
+      font-family: monospace;
+      font-size: 20px;
       font-weight: bold;
+      color: #7dff7d;
+      margin-bottom: 12px;
+      user-select: all;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px 16px;
       background-color: #4caf50;
       color: #ffffff;
       border: none;
       border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    #status {
+      font-size: 13px;
+      color: #7dff7d;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      font-size: 12px;
+      color: #7d9182;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Muhammad Adli Nahdan</h1>
-    <p>Tinggal di Jepara • SMP Negeri 2 Jepara</p>
-    <p>Suka bermain Minecraft & mengelola server</p>
+  <main class="card">
+    <div class="badge">Minecraft Bedrock & Java</div>
+    <h1>Nahdan</h1>
+    <p class="role">Owner dari <strong>aurasmp.my.id</strong></p>
 
-    <div class="ip" id="ip">play.aurasmp.my.id</div>
-    <button onclick="salinIP()">Salin IP Server</button>
-    <p id="status"></p>
-  </div>
+    <p class="desc">
+      Server Minecraft cross-play untuk <strong>Bedrock dan Java</strong> dengan berbagai fitur seru untuk dimainkan bersama.
+    </p>
+
+    <div class="features">
+      <span class="feature-tag">Economy</span>
+      <span class="feature-tag">Rank</span>
+      <span class="feature-tag">Survival</span>
+      <span class="feature-tag">PvP</span>
+      <span class="feature-tag">Vote</span>
+      <span class="feature-tag">Roleplay</span>
+      <span class="feature-tag">Fishing</span>
+    </div>
+
+    <div class="server-box">
+      <p class="server-label">IP Server Minecraft</p>
+      <div class="server-ip" id="ip">aurasmp.my.id</div>
+      <button onclick="salinIP()">Salin IP Server</button>
+      <p id="status"></p>
+    </div>
+
+    <footer>© 2026 Nahdan • aurasmp.my.id</footer>
+  </main>
 
   <script>
     function salinIP() {
-      const teks = document.getElementById("ip").innerText;
-      navigator.clipboard.writeText(teks);
-      document.getElementById("status").innerText = "IP berhasil disalin!";
+      const ip = document.getElementById("ip").innerText;
+      navigator.clipboard.writeText(ip).then(() => {
+        const status = document.getElementById("status");
+        status.innerText = "IP berhasil disalin!";
+        setTimeout(() => {
+          status.innerText = "";
+        }, 2000);
+      });
     }
   </script>
 </body>
